@@ -1,0 +1,11 @@
+{
+  "name": "perpustakaan-digital-be",
+  "version": "1.0.0",
+  "description": "Backend sederhana untuk project Sistem Informasi Perpustakaan Digital",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Kelompok 1",
+  "license": "ISC"
+}
