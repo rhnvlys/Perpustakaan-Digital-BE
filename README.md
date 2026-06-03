@@ -1,3 +1,17 @@
+## Identitas Kelompok
+
+| Keterangan | Isi |
+|---|---|
+| Nama Project | Sistem Informasi Perpustakaan Digital |
+| Mata Kuliah | Layanan Web |
+| Kelompok | Kelompok 1 |
+| Dosen Pengampu | Teguh Ikhlas Ramadhan, S.Kom., M.Kom. |
+| UI/UX | Muhammad Aldian Nurrahman |
+| Frontend | Muhammad Zulfa Septiawan |
+| Backend | Raihan Nouval Yashir |
+| Universitas | Universitas Perjuangan Tasikmalaya |
+| Tahun | 2026 |
+
 # Perpustakaan Digital - Backend
 
 Repository ini merupakan bagian **Backend** dari project **Sistem Informasi Perpustakaan Digital** yang dibuat untuk memenuhi tugas GitHub pada mata kuliah Layanan Web.
