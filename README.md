@@ -1,34 +1,49 @@
 # Perpustakaan Digital - Backend
 
-Repository ini dibuat untuk memenuhi tugas GitHub pada mata kuliah Layanan Web.
+Repository ini merupakan bagian **Backend** dari project **Sistem Informasi Perpustakaan Digital** yang dibuat untuk memenuhi tugas GitHub pada mata kuliah Layanan Web.
 
-## Deskripsi Project
+Backend bertugas menangani proses logika sistem, pengelolaan data, serta menyediakan response yang dapat digunakan oleh frontend. Pada tahap awal ini, project dibuat dalam bentuk sederhana dengan response **Hello World Backend** sebagai dasar pengembangan server.
 
-Project ini merupakan bagian Backend dari Sistem Informasi Perpustakaan Digital. Backend berfungsi untuk menangani proses logika sistem, pengolahan data, dan penyediaan response untuk frontend.
+## Identitas Project
 
-Pada tahap tugas GitHub ini, project dibuat dalam bentuk sederhana menggunakan Node.js dengan menampilkan response Hello World Backend dalam format JSON.
+| Keterangan | Isi |
+|---|---|
+| Nama Project | Sistem Informasi Perpustakaan Digital |
+| Bagian | Backend |
+| Mata Kuliah | Layanan Web |
+| Dosen Pengampu | Teguh Ikhlas Ramadhan, S.Kom., M.Kom. |
+| Developer Backend | Raihan Nouval Yashir |
+| Repository | perpustakaan-digital-be |
 
 ## Tujuan Project
 
-Tujuan pembuatan repository ini adalah:
+Tujuan dari pembuatan repository Backend ini adalah:
 
-1. Melatih penggunaan GitHub sebagai version control.
-2. Membuat repository khusus untuk bagian Backend.
+1. Memenuhi tugas pembuatan repository GitHub bagian Backend.
+2. Melatih penggunaan GitHub sebagai version control.
 3. Memahami peran backend dalam pengembangan aplikasi web.
-4. Menampilkan response sederhana dari sisi server.
-5. Menyiapkan dasar pengembangan backend sebelum masuk ke implementasi API yang lebih kompleks.
+4. Membuat server sederhana yang menghasilkan response Hello World Backend.
+5. Menjadi dasar pengembangan API untuk Sistem Informasi Perpustakaan Digital.
 
-## Fitur Sederhana
+## Deskripsi Backend
 
-- Menjalankan server lokal menggunakan Node.js.
-- Menampilkan response JSON.
+Backend pada project ini berperan sebagai bagian yang mengatur proses di sisi server. Pada pengembangan lebih lanjut, backend akan digunakan untuk menangani proses autentikasi, pengelolaan data buku, data kategori, transaksi peminjaman, pengembalian buku, dan laporan perpustakaan.
+
+Pada tahap tugas GitHub ini, backend dibuat secara sederhana menggunakan Node.js untuk menampilkan response JSON.
+
+## Fitur Awal
+
+- Menjalankan server lokal.
+- Menampilkan response dalam format JSON.
 - Menampilkan pesan Hello World Backend.
-- Menampilkan nama project Sistem Informasi Perpustakaan Digital.
+- Menyediakan struktur dasar backend sederhana.
 
 ## Teknologi yang Digunakan
 
 - Node.js
 - JavaScript
+- Git
+- GitHub
 
 ## Struktur Folder
 
