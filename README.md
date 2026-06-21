@@ -1,3 +1,9 @@
+# Perpustakaan Digital - Backend
+
+Backend API untuk Sistem Informasi Perpustakaan Digital. Project ini dibuat sebagai bagian backend dari tugas mata kuliah Layanan Web Kelompok 1.
+
+API dibuat menggunakan Node.js bawaan tanpa dependency tambahan agar ringan, mudah dijalankan, dan cocok sebagai fondasi awal sebelum dihubungkan ke database.
+
 ## Identitas Kelompok
 
 | Keterangan | Isi |
@@ -12,58 +18,192 @@
 | Universitas | Universitas Perjuangan Tasikmalaya |
 | Tahun | 2026 |
 
-# Perpustakaan Digital - Backend
+## Fitur Backend
 
-Repository ini merupakan bagian **Backend** dari project **Sistem Informasi Perpustakaan Digital** yang dibuat untuk memenuhi tugas GitHub pada mata kuliah Layanan Web.
+- Login dan registrasi akun demo.
+- Token session sederhana untuk akses endpoint protected.
+- Katalog buku dengan pencarian, filter kategori, dan filter ketersediaan.
+- Detail buku.
+- Tambah, edit, dan hapus buku untuk admin.
+- Pengajuan peminjaman buku oleh mahasiswa.
+- Persetujuan atau penolakan pengajuan oleh admin.
+- Data pinjaman mahasiswa dan admin.
+- Konfirmasi pengembalian buku.
+- Perpanjangan masa pinjaman.
+- Notifikasi.
+- Dashboard ringkasan mahasiswa dan admin.
 
-Backend bertugas menangani proses logika sistem, pengelolaan data, serta menyediakan response yang dapat digunakan oleh frontend. Pada tahap awal ini, project dibuat dalam bentuk sederhana dengan response **Hello World Backend** sebagai dasar pengembangan server.
-
-## Identitas Project
-
-| Keterangan | Isi |
-|---|---|
-| Nama Project | Sistem Informasi Perpustakaan Digital |
-| Bagian | Backend |
-| Mata Kuliah | Layanan Web |
-| Dosen Pengampu | Teguh Ikhlas Ramadhan, S.Kom., M.Kom. |
-| Developer Backend | Raihan Nouval Yashir |
-| Repository | perpustakaan-digital-be |
-
-## Tujuan Project
-
-Tujuan dari pembuatan repository Backend ini adalah:
-
-1. Memenuhi tugas pembuatan repository GitHub bagian Backend.
-2. Melatih penggunaan GitHub sebagai version control.
-3. Memahami peran backend dalam pengembangan aplikasi web.
-4. Membuat server sederhana yang menghasilkan response Hello World Backend.
-5. Menjadi dasar pengembangan API untuk Sistem Informasi Perpustakaan Digital.
-
-## Deskripsi Backend
-
-Backend pada project ini berperan sebagai bagian yang mengatur proses di sisi server. Pada pengembangan lebih lanjut, backend akan digunakan untuk menangani proses autentikasi, pengelolaan data buku, data kategori, transaksi peminjaman, pengembalian buku, dan laporan perpustakaan.
-
-Pada tahap tugas GitHub ini, backend dibuat secara sederhana menggunakan Node.js untuk menampilkan response JSON.
-
-## Fitur Awal
-
-- Menjalankan server lokal.
-- Menampilkan response dalam format JSON.
-- Menampilkan pesan Hello World Backend.
-- Menyediakan struktur dasar backend sederhana.
-
-## Teknologi yang Digunakan
+## Teknologi
 
 - Node.js
 - JavaScript
-- Git
-- GitHub
+- HTTP module bawaan Node.js
+- Node Test Runner
 
-## Struktur Folder
+## Cara Menjalankan
+
+1. Clone repository.
+
+```bash
+git clone https://github.com/rhnvlys/Perpustakaan-Digital-BE.git
+```
+
+2. Masuk ke folder project.
+
+```bash
+cd Perpustakaan-Digital-BE
+```
+
+3. Jalankan server.
+
+```bash
+npm start
+```
+
+Server berjalan di:
 
 ```text
-perpustakaan-digital-be/
-│
-├── index.js
-├── package.json
-└── README.md
+http://127.0.0.1:3000
+```
+
+Port dapat diganti dengan environment variable:
+
+```bash
+PORT=4000 npm start
+```
+
+Pada Windows PowerShell:
+
+```powershell
+$env:PORT=4000; npm start
+```
+
+## Menjalankan Test
+
+```bash
+npm test
+```
+
+Test akan menjalankan server sementara dan memeriksa health endpoint, katalog buku, login, pengajuan peminjaman, approval admin, dan dashboard admin.
+
+## Akun Demo
+
+| Role | Email | Password |
+|---|---|---|
+| Mahasiswa | siswa@perpustakaan.com | siswa123 |
+| Admin | admin@perpustakaan.com | admin123 |
+
+## Format Response
+
+Response sukses:
+
+```json
+{
+  "success": true,
+  "message": "success",
+  "data": {}
+}
+```
+
+Response error:
+
+```json
+{
+  "success": false,
+  "message": "Pesan error",
+  "errors": null
+}
+```
+
+## Endpoint Umum
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/` | Informasi service backend |
+| GET | `/api/health` | Health check API |
+
+## Endpoint Auth
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| POST | `/api/auth/login` | Login mahasiswa atau admin |
+| POST | `/api/auth/register` | Registrasi akun mahasiswa |
+
+Contoh login:
+
+```bash
+curl -X POST http://127.0.0.1:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d "{\"email\":\"admin@perpustakaan.com\",\"password\":\"admin123\"}"
+```
+
+Gunakan token dari response login:
+
+```text
+Authorization: Bearer TOKEN_DARI_RESPONSE_LOGIN
+```
+
+## Endpoint Buku
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/books` | Publik | Daftar buku |
+| GET | `/api/books?search=laskar` | Publik | Cari buku |
+| GET | `/api/books?category=Fiksi` | Publik | Filter kategori |
+| GET | `/api/books?available=true` | Publik | Filter buku tersedia |
+| GET | `/api/books/:id` | Publik | Detail buku |
+| POST | `/api/books` | Admin | Tambah buku |
+| PUT | `/api/books/:id` | Admin | Edit buku |
+| DELETE | `/api/books/:id` | Admin | Hapus buku |
+| GET | `/api/categories` | Publik | Daftar kategori |
+
+## Endpoint Pengajuan
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/requests` | Login | Daftar pengajuan |
+| POST | `/api/requests` | Mahasiswa | Ajukan peminjaman buku |
+| PATCH | `/api/requests/:id/approve` | Admin | Setujui pengajuan |
+| PATCH | `/api/requests/:id/reject` | Admin | Tolak pengajuan |
+
+Contoh pengajuan:
+
+```bash
+curl -X POST http://127.0.0.1:3000/api/requests \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN_MAHASISWA" \
+  -d "{\"bookId\":\"atomic-habits\"}"
+```
+
+## Endpoint Pinjaman
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/loans` | Login | Daftar pinjaman |
+| PATCH | `/api/loans/:id/return` | Login | Konfirmasi pengembalian |
+| PATCH | `/api/loans/:id/extend` | Login | Perpanjang pinjaman |
+
+## Endpoint Dashboard dan Notifikasi
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/dashboard/student` | Mahasiswa | Ringkasan dashboard mahasiswa |
+| GET | `/api/dashboard/admin` | Admin | Ringkasan dashboard admin |
+| GET | `/api/notifications` | Login | Daftar notifikasi |
+
+## Struktur Project
+
+```text
+Perpustakaan-Digital-BE/
+|-- index.js
+|-- index.test.js
+|-- package.json
+|-- README.md
+`-- .gitignore
+```
+
+## Catatan Pengembangan
+
+- Data saat ini masih disimpan di memory server, sehingga akan kembali ke data awal saat server restart.
+- Token session juga masih disimpan di memory.
+- Tahap berikutnya dapat menambahkan database, validasi lebih lengkap, password hashing, dan integrasi langsung dengan frontend.

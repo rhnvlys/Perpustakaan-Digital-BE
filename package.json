@@ -1,11 +1,18 @@
 {
   "name": "perpustakaan-digital-be",
   "version": "1.0.0",
-  "description": "Backend sederhana untuk project Sistem Informasi Perpustakaan Digital",
+  "description": "Backend API untuk project Sistem Informasi Perpustakaan Digital",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
-  "author": "Kelompok 1",
+  "keywords": [
+    "perpustakaan",
+    "digital",
+    "backend",
+    "api"
+  ],
+  "author": "Raihan Nouval Yashir",
   "license": "ISC"
 }
